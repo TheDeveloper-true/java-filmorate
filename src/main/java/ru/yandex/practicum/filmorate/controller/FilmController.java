@@ -5,7 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.filmorate.exception.ValidationException;
 import ru.yandex.practicum.filmorate.model.Film;
-import ru.yandex.practicum.filmorate.model.User;
 
 import java.time.LocalDate;
 import java.util.Collection;
@@ -45,7 +44,7 @@ public class FilmController {
 
 
     @PutMapping
-    public Film update(@Valid@RequestBody Film newFilm) throws ValidationException {
+    public Film update(@Valid @RequestBody Film newFilm) throws ValidationException {
         if (films.containsKey(newFilm.getId())) {
             films.put(newFilm.getId(), newFilm);
             log.info("Обновляем фильм: {}", newFilm.getName());
