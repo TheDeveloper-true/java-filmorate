@@ -3,6 +3,7 @@ package ru.yandex.practicum.filmorate.controller;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import ru.yandex.practicum.filmorate.exception.NotFoundException;
 import ru.yandex.practicum.filmorate.exception.ValidationException;
 import ru.yandex.practicum.filmorate.model.Film;
 
@@ -45,12 +46,12 @@ public class FilmController {
 
     @PutMapping
     public Film update(@Valid @RequestBody Film newFilm) throws ValidationException {
-        if (films.containsKey(newFilm.getId())) {
-            films.put(newFilm.getId(), newFilm);
-            log.info("Обновляем фильм: {}", newFilm.getName());
-            return newFilm;
+        if (films.get(newFilm.getId()) == null) {
+            throw new NotFoundException("Фильм " + newFilm.getName() + " не найден");
         }
-        throw new ValidationException("Фильм " + newFilm.getName() + " не найден");
+        films.put(newFilm.getId(), newFilm);
+        log.info("Обновляем фильм: {}", newFilm.getName());
+        return newFilm;
     }
 
     @GetMapping

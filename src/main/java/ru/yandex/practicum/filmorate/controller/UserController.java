@@ -3,6 +3,7 @@ package ru.yandex.practicum.filmorate.controller;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import ru.yandex.practicum.filmorate.exception.NotFoundException;
 import ru.yandex.practicum.filmorate.exception.ValidationException;
 import ru.yandex.practicum.filmorate.model.User;
 
@@ -21,7 +22,7 @@ public class UserController {
     @PostMapping
     public User add(@Valid @RequestBody User user) throws ValidationException {
         String errorMessage;
-        if (user.getName().isBlank())
+        if (user.getName() == null || user.getName().isBlank())
             user.setName(user.getLogin());
         if (user.getBirthday().isAfter(LocalDate.now())) {
             errorMessage = "Дата рождения пользователя не может быть в будущем";
@@ -50,19 +51,20 @@ public class UserController {
 
     @PutMapping
     public User update(@Valid @RequestBody User newUser) throws ValidationException {
-        String errorMessage;
+        if (users.get(newUser.getId()) == null) {
+            log.error("Пользователь с id = {} не найден", newUser.getId());
+            throw new NotFoundException("Пользователь с id = " + newUser.getId() + " не найден");
+        }
         if (users.values().stream().anyMatch(u -> u.getEmail().equals(newUser.getEmail()) &&
                 u.getId() != newUser.getId())) {
-            log.info("Обновляем данные пользователя: {}", newUser.getName());
-            if (newUser.getName().isBlank()) {
-                newUser.setName(newUser.getLogin());
-            }
-            users.put(newUser.getId(), newUser);
-            return newUser;
+            log.error("Ошибка валидации: имейл {} уже используется", newUser.getEmail());
         }
-        errorMessage = "Пользователь с id = " + newUser.getId() + " не найден";
-        log.error(errorMessage);
-        throw new ValidationException(errorMessage);
+        if (newUser.getName() == null || newUser.getName().isBlank()) {
+            newUser.setName(newUser.getLogin());
+        }
+        log.info("Обновляем данные пользователя: {}", newUser.getName());
+        users.put(newUser.getId(), newUser);
+        return newUser;
     }
 
     @GetMapping

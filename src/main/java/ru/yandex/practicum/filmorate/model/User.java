@@ -10,7 +10,6 @@ import java.time.LocalDate;
 
 @Data
 public class User {
-    @NotNull(message = "Id не может быть пустым")
     private long id;
     @Email
     @NotBlank(message = "Email не может быть пустым")
@@ -18,7 +17,6 @@ public class User {
     @NotBlank(message = "Логин не может быть пустым")
     @Pattern(regexp = "^\\S+$", message = "Логин не должен содержать пробелы")//подсказано нейросетью
     private String login;
-    @NotNull
     private String name;
     @NotNull(message = "Дата рождения не может быть пустой")
     private LocalDate birthday;
