@@ -43,7 +43,6 @@ public class FilmController {
         return ++currentMaxId;
     }
 
-
     @PutMapping
     public Film update(@Valid @RequestBody Film newFilm) throws ValidationException {
         if (films.get(newFilm.getId()) == null) {
