@@ -7,6 +7,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -22,8 +23,9 @@ public class GlobalExceptionHandler {
                 .filter(Objects::nonNull)
                 .reduce((a, b) -> a + "; " + b)
                 .orElse("Ошибка валидации");
-        log.error("Ошибка валидации: {}", firstError);
-        return ResponseEntity.badRequest().body(Map.of("message", firstError));
+        log.error("Ошибка валидации: {}", firstError);Map<String, String> body = new HashMap<>();
+        body.put("message", ex.getMessage());
+        return ResponseEntity.badRequest().body(body);
     }
 
     @ExceptionHandler(ValidationException.class)
@@ -31,7 +33,9 @@ public class GlobalExceptionHandler {
         if (ex.getMessage() != null) {
             log.error("Ошибка в классе Film Controller : {}", ex.getMessage());
         }
-        return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+        Map<String, String> body = new HashMap<>();
+        body.put("message", ex.getMessage());
+        return ResponseEntity.badRequest().body(body);
     }
 
 }
