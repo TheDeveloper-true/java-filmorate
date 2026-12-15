@@ -18,7 +18,7 @@ import java.util.Map;
 public class FilmController {
 
     private final Map<Long, Film> films = new HashMap<>();
-    private final static String ERROR_MESSAGE = "Первый фильм вышел 28 декабря 1895 года, до этой даты фильмов не было";
+    private static final String ERROR_MESSAGE = "Первый фильм вышел 28 декабря 1895 года, до этой даты фильмов не было";
 
     @PostMapping
     public Film add(@Valid @RequestBody Film film) throws ValidationException {

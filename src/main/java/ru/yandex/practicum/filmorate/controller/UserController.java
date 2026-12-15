@@ -62,7 +62,7 @@ public class UserController {
     public Collection<User> getAll() {
         return users.values();
     }
-    
+
     private long getNextId() {
         long currentMaxId = users.values()
                 .stream()
