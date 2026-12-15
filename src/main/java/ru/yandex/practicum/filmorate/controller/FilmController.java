@@ -18,29 +18,19 @@ import java.util.Map;
 public class FilmController {
 
     private final Map<Long, Film> films = new HashMap<>();
+    private final static String ERROR_MESSAGE = "Первый фильм вышел 28 декабря 1895 года, до этой даты фильмов не было";
 
     @PostMapping
     public Film add(@Valid @RequestBody Film film) throws ValidationException {
-        String errorMessage;
         LocalDate minDate = LocalDate.of(1895, 12, 28);
         if (film.getReleaseDate().isBefore(minDate)) {
-            errorMessage = "Первый фильм вышел 28 декабря 1895 года, до этой даты фильмов не было";
-            log.error(errorMessage);
-            throw new ValidationException(errorMessage);
+            log.error(ERROR_MESSAGE);
+            throw new ValidationException(ERROR_MESSAGE);
         }
         film.setId(getNextId());
         log.info("Добавляем фильм: {}", film.getName());
         films.put(film.getId(), film);
         return film;
-    }
-
-    private long getNextId() {
-        long currentMaxId = films.values()
-                .stream()
-                .mapToLong(Film::getId)
-                .max()
-                .orElse(0);
-        return ++currentMaxId;
     }
 
     @PutMapping
@@ -56,6 +46,15 @@ public class FilmController {
     @GetMapping
     public Collection<Film> getAll() {
         return films.values();
+    }
+
+    private long getNextId() {
+        long currentMaxId = films.values()
+                .stream()
+                .mapToLong(Film::getId)
+                .max()
+                .orElse(0);
+        return ++currentMaxId;
     }
 
 }

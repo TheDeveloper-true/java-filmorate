@@ -40,15 +40,6 @@ public class UserController {
         return user;
     }
 
-    private long getNextId() {
-        long currentMaxId = users.values()
-                .stream()
-                .mapToLong(User::getId)
-                .max()
-                .orElse(0);
-        return ++currentMaxId;
-    }
-
     @PutMapping
     public User update(@Valid @RequestBody User newUser) throws ValidationException {
         if (users.get(newUser.getId()) == null) {
@@ -70,5 +61,14 @@ public class UserController {
     @GetMapping
     public Collection<User> getAll() {
         return users.values();
+    }
+    
+    private long getNextId() {
+        long currentMaxId = users.values()
+                .stream()
+                .mapToLong(User::getId)
+                .max()
+                .orElse(0);
+        return ++currentMaxId;
     }
 }
