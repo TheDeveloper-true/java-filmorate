@@ -1,9 +1,6 @@
 package ru.yandex.practicum.filmorate.model;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -29,5 +26,10 @@ public class Film {
         this.description = description;
         this.releaseDate = releaseDate;
         this.duration = duration;
+    }
+
+    @AssertTrue(message = "Первый фильм вышел 28 декабря 1895 года, до этой даты фильмов не было")
+    public boolean isReleaseDateValid() {
+        return releaseDate == null || !releaseDate.isBefore(LocalDate.of(1895, 12, 28));
     }
 }

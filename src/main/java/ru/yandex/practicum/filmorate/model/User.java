@@ -2,7 +2,7 @@ package ru.yandex.practicum.filmorate.model;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
@@ -20,7 +20,7 @@ public class User {
     @Pattern(regexp = "^\\S+$", message = "Логин не должен содержать пробелы")//подсказано нейросетью
     private String login;
     private String name;
-    @NotNull(message = "Дата рождения не может быть пустой")
+    @Past(message = "Дата рождения не может быть пустой")
     private LocalDate birthday;
     private Set<Long> friends = new HashSet<>();
 
