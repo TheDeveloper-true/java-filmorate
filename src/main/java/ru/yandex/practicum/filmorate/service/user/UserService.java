@@ -71,7 +71,7 @@ public class UserService implements UserServiceInterface {
 
     @Override
     public List<User> getFriends(long id) {
-        User user =  userStorage.findUserById(id);
+        User user = userStorage.findUserById(id);
         if (user == null) {
             throw new NotFoundException("Пользователь с id" + id + "не найден");
         }

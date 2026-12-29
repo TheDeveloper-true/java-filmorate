@@ -4,7 +4,6 @@ import ru.yandex.practicum.filmorate.model.User;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.Set;
 
 public interface UserServiceInterface {
     User addNewFriend(Long userId, Long friendId);
@@ -18,5 +17,6 @@ public interface UserServiceInterface {
     User update(User newUser);
 
     List<User> getFriends(long id);
+
     Collection<User> getAll();
 }

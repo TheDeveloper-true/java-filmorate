@@ -8,7 +8,10 @@ import java.util.Collection;
 public interface FilmStorage {
 
     Film add(Film film) throws ValidationException;
+
     Film update(Film newFilm) throws ValidationException;
+
     Collection<Film> getAll();
+
     Film findFilmById(Long FilmId);
 }

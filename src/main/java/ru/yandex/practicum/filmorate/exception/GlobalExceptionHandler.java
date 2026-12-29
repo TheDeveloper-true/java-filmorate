@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-@RestControllerAdvice(basePackages = "ru.yandex.practicum.filmorate")
+@RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
 

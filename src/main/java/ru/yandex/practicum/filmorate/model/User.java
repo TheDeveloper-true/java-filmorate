@@ -24,7 +24,8 @@ public class User {
     private LocalDate birthday;
     private Set<Long> friends = new HashSet<>();
 
-    public User() {}
+    public User() {
+    }
 
     public User(long id, String email, String login, String name, LocalDate birthday) {
         this.id = id;
@@ -35,7 +36,7 @@ public class User {
     }
 
     public void addFriend(Long friendId) {
-         friends.add(friendId);
+        friends.add(friendId);
     }
 
     public void deleteFriend(Long friendId) {
