@@ -13,5 +13,5 @@ public interface FilmStorage {
 
     Collection<Film> getAll();
 
-    Film findFilmById(Long FilmId);
+    Film findFilmById(Long filmId);
 }
