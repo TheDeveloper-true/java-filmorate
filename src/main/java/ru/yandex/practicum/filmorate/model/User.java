@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Data
 public class User {
@@ -20,6 +22,9 @@ public class User {
     private String name;
     @NotNull(message = "Дата рождения не может быть пустой")
     private LocalDate birthday;
+    private Set<Long> friends = new HashSet<>();
+
+    public User() {}
 
     public User(long id, String email, String login, String name, LocalDate birthday) {
         this.id = id;
@@ -27,5 +32,13 @@ public class User {
         this.login = login;
         this.name = name;
         this.birthday = birthday;
+    }
+
+    public void addFriend(Long friendId) {
+         friends.add(friendId);
+    }
+
+    public void deleteFriend(Long friendId) {
+        friends.remove(friendId);
     }
 }
