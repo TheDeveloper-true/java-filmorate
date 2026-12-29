@@ -5,12 +5,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
 @Data
+@NoArgsConstructor
 public class User {
     private long id;
     @Email
@@ -23,9 +25,6 @@ public class User {
     @Past(message = "Дата рождения не может быть пустой")
     private LocalDate birthday;
     private Set<Long> friends = new HashSet<>();
-
-    public User() {
-    }
 
     public User(long id, String email, String login, String name, LocalDate birthday) {
         this.id = id;

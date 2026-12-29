@@ -26,8 +26,6 @@ public class UserService implements UserServiceInterface {
         User friend = userStorage.findUserById(friendId);
         user.addFriend(friendId);
         friend.addFriend(userId);
-        userStorage.update(user);
-        userStorage.update(friend);
         return user;
     }
 
@@ -38,8 +36,6 @@ public class UserService implements UserServiceInterface {
         User user2 = userStorage.findUserById(userId2);
         user1.deleteFriend(userId2);
         user2.deleteFriend(userId1);
-        userStorage.update(user1);
-        userStorage.update(user2);
         return user1;
     }
 

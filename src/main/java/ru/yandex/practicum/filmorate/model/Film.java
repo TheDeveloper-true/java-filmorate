@@ -9,7 +9,6 @@ import java.util.Set;
 
 @Data
 public class Film {
-    private Set<Long> likes = new HashSet<>();
     private long id;
     @NotBlank(message = "Название фильма не должно быть пустым")
     private String name;
@@ -19,6 +18,7 @@ public class Film {
     private LocalDate releaseDate;
     @Positive(message = "Продолжительность фильма должна быть положительным числом")
     private int duration;
+    private Set<Long> likes = new HashSet<>();
 
     public Film(long id, String name, String description, LocalDate releaseDate, int duration) {
         this.id = id;

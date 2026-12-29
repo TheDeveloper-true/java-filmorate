@@ -34,7 +34,6 @@ public class FilmService implements FilmServiceInterface {
             throw new ValidationException("Этот пользователь уже поставил лайк");
         }
         film.getLikes().add(userId);
-        filmStorage.update(film);
     }
 
     @Override
@@ -46,14 +45,10 @@ public class FilmService implements FilmServiceInterface {
         if (!film.getLikes().remove(userId)) {
             throw new NotFoundException("Этот пользователь ещё не поставил лайк");
         }
-        filmStorage.update(film);
     }
 
     @Override
     public List<Film> getPopular(int count) {
-        if (count <= 0) {
-            count = 10;
-        }
         return filmStorage.getAll().stream()
                 .sorted(Comparator.comparingInt((Film f) -> f.getLikes().size()).reversed())
                 .limit(count)
